@@ -1,0 +1,109 @@
+name: Real browser portfolio demo
+on:
+  push:
+    branches: [feature/portfolio-demo]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: documind
+          POSTGRES_USER: documind
+          POSTGRES_PASSWORD: demo-only
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U documind -d documind"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      DOCUMIND_BACKEND: postgres
+      DATABASE_URL: postgresql://documind:demo-only@localhost:5432/documind
+      REDIS_URL: redis://localhost:6379/0
+      OLLAMA_HOST: http://localhost:11434
+      OLLAMA_MODEL: gemma3:4b
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU inference, UI recording and runtime dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt playwright
+          playwright install --with-deps chromium
+          if ! command -v ffmpeg; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+      - name: Create and verify synthetic PDF corpus, initialize pgvector, prefetch models
+        run: |
+          mkdir -p demo-output
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          import psycopg
+          from sentence_transformers import SentenceTransformer, CrossEncoder
+          from evaluation.pdf_fixture import build_pdf_corpus
+          from config import EMBEDDING_MODEL, RERANKER_MODEL
+          with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+              conn.execute(Path("db/schema.sql").read_text())
+          data = json.loads(Path("evaluation/dataset.json").read_text())
+          chunks = build_pdf_corpus(data["chunks"], Path("demo-output/sample-pdfs"))
+          assert len(chunks) == 12
+          SentenceTransformer(EMBEDDING_MODEL)
+          CrossEncoder(RERANKER_MODEL)
+          PY
+      - name: Start actual Ollama Gemma 3 4B
+        run: |
+          docker run -d --name documind-ollama -p 127.0.0.1:11434:11434 ollama/ollama:latest
+          for i in $(seq 1 60); do
+            if curl --fail --silent http://localhost:11434/api/version; then break; fi
+            sleep 2
+          done
+          docker exec documind-ollama ollama pull "$OLLAMA_MODEL"
+          curl --fail --silent http://localhost:11434/api/tags > demo-output/ollama-models.json
+      - name: Record and verify actual browser interaction
+        run: |
+          streamlit run app.py --server.headless true --server.port 8501 --browser.gatherUsageStats false > demo-output/streamlit.log 2>&1 &
+          app_pid=$!
+          trap 'kill "$app_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl --fail --silent http://localhost:8501/_stcore/health; then break; fi
+            sleep 2
+          done
+          python -u demo/record.py --fixtures demo-output/sample-pdfs --output demo-output
+      - name: Render genuine recording to two-minute MP4
+        run: |
+          python demo/render_video.py demo-output
+          cat demo-output/browser-verification.json
+          cat demo-output/video-verification.json
+      - name: Publish video, screenshots and verification output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: documind-portfolio-demo
+          path: |
+            demo-output/DocuMind_AI_Demo.mp4
+            demo-output/*.png
+            demo-output/*.json
+            demo-output/*.srt
+            demo-output/*.log
+            demo-output/sample-pdfs/
+            demo-output/browser-trace.zip
+            demo-output/actual-browser.webm
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Stop Ollama
+        if: always()
+        run: docker rm -f documind-ollama || true

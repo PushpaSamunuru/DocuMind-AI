@@ -1,0 +1,817 @@
+{
+  "dataset": "Entirely synthetic company policy corpus; no personal or private data.",
+  "k": 3,
+  "queries": 12,
+  "embedding_model": "all-MiniLM-L6-v2",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "generation_model": null,
+  "rows": [
+    {
+      "id": "q1",
+      "question": "How much annual vacation does a full-time employee earn?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 24.96,
+          "ranked_ids": [
+            "leave-1",
+            "leave-2",
+            "travel-2"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 9.61,
+          "ranked_ids": [
+            "leave-1",
+            "leave-2"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 24.45,
+          "ranked_ids": [
+            "leave-1",
+            "leave-2",
+            "travel-2"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 105.14,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "leave-1",
+            "leave-2",
+            "travel-2"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.54
+      }
+    },
+    {
+      "id": "q2",
+      "question": "How far in advance must I request time off?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 18.39,
+          "ranked_ids": [
+            "leave-2",
+            "support-1",
+            "support-2"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 9.93,
+          "ranked_ids": [
+            "leave-2",
+            "leave-1",
+            "security-1"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 20.78,
+          "ranked_ids": [
+            "leave-2",
+            "leave-1",
+            "security-1"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 93.67,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "leave-2",
+            "expenses-2",
+            "support-1"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.52
+      }
+    },
+    {
+      "id": "q3",
+      "question": "What is the minimum password length?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 18.56,
+          "ranked_ids": [
+            "security-1",
+            "retention-1",
+            "security-2"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 9.11,
+          "ranked_ids": [
+            "security-1"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 20.63,
+          "ranked_ids": [
+            "security-1",
+            "retention-1",
+            "security-2"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 80.36,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "security-1",
+            "support-1",
+            "retention-1"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.49
+      }
+    },
+    {
+      "id": "q4",
+      "question": "When must a suspected data breach be escalated?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 18.25,
+          "ranked_ids": [
+            "security-2",
+            "support-1",
+            "expenses-2"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 9.29,
+          "ranked_ids": [
+            "security-2",
+            "leave-2",
+            "security-1"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 19.45,
+          "ranked_ids": [
+            "security-2",
+            "security-1",
+            "leave-2"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 91.63,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "security-2",
+            "support-1",
+            "leave-2"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.53
+      }
+    },
+    {
+      "id": "q5",
+      "question": "What is the daily meals spending cap and the threshold for itemized receipts?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 21.05,
+          "ranked_ids": [
+            "expenses-1",
+            "travel-2",
+            "leave-1"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 11.3,
+          "ranked_ids": [
+            "expenses-1",
+            "leave-1",
+            "travel-2"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 24.56,
+          "ranked_ids": [
+            "expenses-1",
+            "leave-1",
+            "travel-2"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 95.07,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "expenses-1",
+            "travel-2",
+            "expenses-2"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.5
+      }
+    },
+    {
+      "id": "q6",
+      "question": "How long can employees wait before filing an expense claim?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 19.54,
+          "ranked_ids": [
+            "expenses-2",
+            "leave-2",
+            "leave-1"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 9.11,
+          "ranked_ids": [
+            "expenses-2",
+            "expenses-1",
+            "leave-1"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 24.2,
+          "ranked_ids": [
+            "expenses-2",
+            "leave-2",
+            "leave-1"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 93.06,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "expenses-2",
+            "leave-2",
+            "retention-1"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.53
+      }
+    },
+    {
+      "id": "q7",
+      "question": "Compare routine application log retention against audit log retention.",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 18.38,
+          "ranked_ids": [
+            "retention-1",
+            "retention-2",
+            "expenses-2"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 9.66,
+          "ranked_ids": [
+            "retention-1"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 20.47,
+          "ranked_ids": [
+            "retention-1",
+            "retention-2",
+            "expenses-2"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 84.32,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "retention-1",
+            "support-1",
+            "security-2"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.54
+      }
+    },
+    {
+      "id": "q8",
+      "question": "How frequently are backups made?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 22.39,
+          "ranked_ids": [
+            "retention-2",
+            "retention-1",
+            "expenses-2"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 8.87,
+          "ranked_ids": [
+            "retention-2"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 22.78,
+          "ranked_ids": [
+            "retention-2",
+            "retention-1",
+            "expenses-2"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 82.86,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "retention-2",
+            "retention-1",
+            "support-1"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.53
+      }
+    },
+    {
+      "id": "q9",
+      "question": "What is the P1 incident first response target?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 19.89,
+          "ranked_ids": [
+            "support-1",
+            "security-2",
+            "support-2"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 9.01,
+          "ranked_ids": [
+            "support-1",
+            "leave-2"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 21.82,
+          "ranked_ids": [
+            "support-1",
+            "leave-2",
+            "security-2"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 101.55,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "support-1",
+            "security-2",
+            "leave-2"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.54
+      }
+    },
+    {
+      "id": "q10",
+      "question": "Who authorizes international trips and how much is allowed per domestic hotel night?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.6666666666666666,
+            "hit": 1
+          },
+          "latency_ms": 18.78,
+          "ranked_ids": [
+            "travel-2",
+            "travel-1",
+            "expenses-1"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.6666666666666666,
+            "hit": 1
+          },
+          "latency_ms": 9.74,
+          "ranked_ids": [
+            "travel-2",
+            "travel-1",
+            "leave-1"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.6666666666666666,
+            "hit": 1
+          },
+          "latency_ms": 24.29,
+          "ranked_ids": [
+            "travel-2",
+            "travel-1",
+            "leave-1"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.6666666666666666,
+            "hit": 1
+          },
+          "latency_ms": 103.09,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "travel-2",
+            "travel-1",
+            "expenses-1"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.5
+      }
+    },
+    {
+      "id": "q11",
+      "question": "What is the maternity leave entitlement?",
+      "retrieval": {
+        "semantic": {
+          "metrics": null,
+          "latency_ms": 18.34,
+          "ranked_ids": [
+            "leave-1",
+            "leave-2",
+            "travel-2"
+          ]
+        },
+        "lexical": {
+          "metrics": null,
+          "latency_ms": 9.1,
+          "ranked_ids": [
+            "leave-2"
+          ]
+        },
+        "hybrid": {
+          "metrics": null,
+          "latency_ms": 22.3,
+          "ranked_ids": [
+            "leave-2",
+            "leave-1",
+            "travel-2"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": null,
+          "latency_ms": 86.17,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "travel-2",
+            "leave-2",
+            "leave-1"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.57
+      }
+    },
+    {
+      "id": "q12",
+      "question": "What is the office parking fee?",
+      "retrieval": {
+        "semantic": {
+          "metrics": null,
+          "latency_ms": 19.42,
+          "ranked_ids": [
+            "travel-2",
+            "expenses-1",
+            "leave-1"
+          ]
+        },
+        "lexical": {
+          "metrics": null,
+          "latency_ms": 9.33,
+          "ranked_ids": []
+        },
+        "hybrid": {
+          "metrics": null,
+          "latency_ms": 20.54,
+          "ranked_ids": [
+            "travel-2",
+            "expenses-1",
+            "leave-1"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": null,
+          "latency_ms": 108.77,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "travel-2",
+            "expenses-1",
+            "leave-2"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.51
+      }
+    }
+  ],
+  "input_pipeline": "synthetic PDFs",
+  "corpus": {
+    "documents": 6,
+    "pages": 12,
+    "chunks": 12
+  },
+  "environment": {
+    "python": "3.12.16",
+    "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "github_sha": "6c0f1498adfcd9efac5665e4bcef1cee3d7ebbbe",
+    "package_versions": {
+      "sentence-transformers": "6.3.0",
+      "torch": "2.16.0+cpu",
+      "psycopg": "3.3.11",
+      "redis": "6.4.0",
+      "PyMuPDF": "2.3"
+    }
+  },
+  "pdf_ingestion_ms": 23.8,
+  "indexing_ms": 126.11,
+  "retrieval_summary": {
+    "semantic": {
+      "hit": 1,
+      "mrr": 1,
+      "precision": 0.3667,
+      "recall": 1
+    },
+    "lexical": {
+      "hit": 1,
+      "mrr": 1,
+      "precision": 0.3667,
+      "recall": 1
+    },
+    "hybrid": {
+      "hit": 1,
+      "mrr": 1,
+      "precision": 0.3667,
+      "recall": 1
+    },
+    "hybrid_rerank": {
+      "hit": 1,
+      "mrr": 1,
+      "precision": 0.3667,
+      "recall": 1
+    }
+  },
+  "latency_summary_ms": {
+    "semantic": 19.1,
+    "lexical": 9.31,
+    "hybrid": 22.06,
+    "hybrid_rerank": 93.37
+  },
+  "warm_cache_hits": 12,
+  "answer_summary": {},
+  "warm_cache_median_ms": 0.53,
+  "citation_guard_rejections": 0
+}
