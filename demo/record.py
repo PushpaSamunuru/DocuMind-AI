@@ -23,7 +23,8 @@ def main():
     parser.add_argument("--fixtures", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    expect.set_options(timeout=TIMEOUT)\n    files = sorted(args.fixtures.glob("*.pdf"))
+    expect.set_options(timeout=TIMEOUT)
+    files = sorted(args.fixtures.glob("*.pdf"))
     if len(files) != 6:
         raise ValueError("Expected exactly the six synthetic demo PDFs")
     args.output.mkdir(parents=True, exist_ok=True)
