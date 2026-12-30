@@ -1,5 +1,4 @@
 import re
-from dataclasses import dataclass
 
 import faiss
 import numpy as np
@@ -8,10 +7,7 @@ from sentence_transformers import SentenceTransformer
 from services.text_splitter import TextChunk
 
 
-@dataclass
-class SearchResult:
-    chunk: TextChunk
-    score: float
+from services.retrieval_types import SearchResult
 
 
 class VectorStore:
