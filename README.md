@@ -1,5 +1,12 @@
 # DocuMind AI — Advanced RAG Engineering
 
+**Verified benchmark:** 25/25 automated tests passed; 100% Recall@3 on 10 answerable questions and 2/2 correct abstentions in a 12-question synthetic evaluation. All four retrieval strategies tied on this corpus, not a production-accuracy claim.
+
+- [Measured benchmark and reproducible reports](docs/BENCHMARK.md)
+- [Two-minute demonstration walkthrough](docs/DEMO.md)
+- [Engineering interview guide](docs/INTERVIEW_GUIDE.md)
+
+
 A local-first document intelligence application for text-based PDFs. Upload multiple documents, ask questions through a Streamlit chat, inspect the exact document page behind a cited answer, and compare retrieval strategies with a reproducible evaluation dataset.
 
 ## Architecture
@@ -112,7 +119,7 @@ Core tests cover RRF, scope isolation, cache expiry configuration and failure ha
 - Exact cosine search is intentionally corpus-filtered. For large datasets, evaluate partitioned/filtered ANN indexes before claiming scalability.
 - PDF ingestion supports text-based PDFs; scanned/image-only files require OCR, which is outside this implementation.
 - Valid citations are references to supplied pages, not proof of entailment. Do not use this system for high-stakes decisions without verification.
-- No real-model retrieval, answer-quality or latency benchmark values are claimed until the evaluation is actually run.
+- Real-model values are recorded for the small synthetic corpus in [the verified benchmark](docs/BENCHMARK.md); do not generalize them to production datasets.
 
 ## Existing application UI (before the advanced backend update)
 

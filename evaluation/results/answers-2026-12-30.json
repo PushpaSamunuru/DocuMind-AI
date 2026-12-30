@@ -1,0 +1,939 @@
+{
+  "dataset": "Entirely synthetic company policy corpus; no personal or private data.",
+  "k": 3,
+  "queries": 12,
+  "embedding_model": "all-MiniLM-L6-v2",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "generation_model": "gemma3:4b",
+  "rows": [
+    {
+      "id": "q1",
+      "question": "How much annual vacation does a full-time employee earn?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 17.84,
+          "ranked_ids": [
+            "leave-1",
+            "leave-2",
+            "travel-2"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 10.63,
+          "ranked_ids": [
+            "leave-1",
+            "leave-2"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 28.16,
+          "ranked_ids": [
+            "leave-1",
+            "leave-2",
+            "travel-2"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 90.86,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "leave-1",
+            "leave-2",
+            "travel-2"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.48
+      },
+      "generation_latency_ms": 17332.38,
+      "answer": "Full-time employees receive 18 paid vacation days per calendar year [Leave.pdf, Page 1].",
+      "generation": {
+        "gold_fact_recall": 1,
+        "grounded_gold_fact_recall": 1,
+        "citation_valid": 1,
+        "citation_coverage": 1,
+        "abstained": 0
+      },
+      "citation_guard_rejected": false
+    },
+    {
+      "id": "q2",
+      "question": "How far in advance must I request time off?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 26.29,
+          "ranked_ids": [
+            "leave-2",
+            "support-1",
+            "support-2"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 8.94,
+          "ranked_ids": [
+            "leave-2",
+            "leave-1",
+            "security-1"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 24.96,
+          "ranked_ids": [
+            "leave-2",
+            "leave-1",
+            "security-1"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 94.97,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "leave-2",
+            "expenses-2",
+            "support-1"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.53
+      },
+      "generation_latency_ms": 13405.68,
+      "answer": "Employees must submit vacation requests at least 10 business days before the first day of leave [Leave.pdf, Page 2].",
+      "generation": {
+        "gold_fact_recall": 1,
+        "grounded_gold_fact_recall": 1,
+        "citation_valid": 1,
+        "citation_coverage": 1,
+        "abstained": 0
+      },
+      "citation_guard_rejected": false
+    },
+    {
+      "id": "q3",
+      "question": "What is the minimum password length?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 21.56,
+          "ranked_ids": [
+            "security-1",
+            "retention-1",
+            "security-2"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 9.74,
+          "ranked_ids": [
+            "security-1"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 23.19,
+          "ranked_ids": [
+            "security-1",
+            "retention-1",
+            "security-2"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 85.26,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "security-1",
+            "support-1",
+            "retention-1"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.51
+      },
+      "generation_latency_ms": 12544.34,
+      "answer": "Passwords must have at least 14 characters [Security.pdf, Page 1].",
+      "generation": {
+        "gold_fact_recall": 1,
+        "grounded_gold_fact_recall": 1,
+        "citation_valid": 1,
+        "citation_coverage": 1,
+        "abstained": 0
+      },
+      "citation_guard_rejected": false
+    },
+    {
+      "id": "q4",
+      "question": "When must a suspected data breach be escalated?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 19.21,
+          "ranked_ids": [
+            "security-2",
+            "support-1",
+            "expenses-2"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 10.01,
+          "ranked_ids": [
+            "security-2",
+            "leave-2",
+            "security-1"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 23.95,
+          "ranked_ids": [
+            "security-2",
+            "security-1",
+            "leave-2"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 89.27,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "security-2",
+            "support-1",
+            "leave-2"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.53
+      },
+      "generation_latency_ms": 13183.19,
+      "answer": "A suspected data breach must be reported to the security team within 2 hours of discovery [Security.pdf, Page 2].",
+      "generation": {
+        "gold_fact_recall": 1,
+        "grounded_gold_fact_recall": 1,
+        "citation_valid": 1,
+        "citation_coverage": 1,
+        "abstained": 0
+      },
+      "citation_guard_rejected": false
+    },
+    {
+      "id": "q5",
+      "question": "What is the daily meals spending cap and the threshold for itemized receipts?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 24.55,
+          "ranked_ids": [
+            "expenses-1",
+            "travel-2",
+            "leave-1"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 10.51,
+          "ranked_ids": [
+            "expenses-1",
+            "leave-1",
+            "travel-2"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 25.42,
+          "ranked_ids": [
+            "expenses-1",
+            "leave-1",
+            "travel-2"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 139.04,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "expenses-1",
+            "travel-2",
+            "expenses-2"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.52
+      },
+      "generation_latency_ms": 14259.43,
+      "answer": "The daily meals spending cap is $65 [Expenses.pdf, Page 1]. Itemized receipts are required for expenses exceeding $25 [Expenses.pdf, Page 1].",
+      "generation": {
+        "gold_fact_recall": 1,
+        "grounded_gold_fact_recall": 1,
+        "citation_valid": 1,
+        "citation_coverage": 1,
+        "abstained": 0
+      },
+      "citation_guard_rejected": false
+    },
+    {
+      "id": "q6",
+      "question": "How long can employees wait before filing an expense claim?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 18.73,
+          "ranked_ids": [
+            "expenses-2",
+            "leave-2",
+            "leave-1"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 9.88,
+          "ranked_ids": [
+            "expenses-2",
+            "expenses-1",
+            "leave-1"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 21.47,
+          "ranked_ids": [
+            "expenses-2",
+            "leave-2",
+            "leave-1"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 93.67,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "expenses-2",
+            "leave-2",
+            "retention-1"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.51
+      },
+      "generation_latency_ms": 13173.75,
+      "answer": "Employees can wait within 30 calendar days of the purchase date to submit expense claims [Expenses.pdf, Page 2].",
+      "generation": {
+        "gold_fact_recall": 1,
+        "grounded_gold_fact_recall": 1,
+        "citation_valid": 1,
+        "citation_coverage": 1,
+        "abstained": 0
+      },
+      "citation_guard_rejected": false
+    },
+    {
+      "id": "q7",
+      "question": "Compare routine application log retention against audit log retention.",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 27.77,
+          "ranked_ids": [
+            "retention-1",
+            "retention-2",
+            "expenses-2"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 14.71,
+          "ranked_ids": [
+            "retention-1"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 26.89,
+          "ranked_ids": [
+            "retention-1",
+            "retention-2",
+            "expenses-2"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 127.41,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "retention-1",
+            "support-1",
+            "security-2"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.51
+      },
+      "generation_latency_ms": 14643.62,
+      "answer": "Routine application logs are retained for 90 days [Retention.pdf, Page 1]. Audit logs are retained for 365 days [Retention.pdf, Page 1].",
+      "generation": {
+        "gold_fact_recall": 1,
+        "grounded_gold_fact_recall": 1,
+        "citation_valid": 1,
+        "citation_coverage": 1,
+        "abstained": 0
+      },
+      "citation_guard_rejected": false
+    },
+    {
+      "id": "q8",
+      "question": "How frequently are backups made?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 21.11,
+          "ranked_ids": [
+            "retention-2",
+            "retention-1",
+            "expenses-2"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 9.33,
+          "ranked_ids": [
+            "retention-2"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 21.24,
+          "ranked_ids": [
+            "retention-2",
+            "retention-1",
+            "expenses-2"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 85.29,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "retention-2",
+            "retention-1",
+            "support-1"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.49
+      },
+      "generation_latency_ms": 12652.34,
+      "answer": "The scheduled backup frequency is every 24 hours [Retention.pdf, Page 2].",
+      "generation": {
+        "gold_fact_recall": 1,
+        "grounded_gold_fact_recall": 1,
+        "citation_valid": 1,
+        "citation_coverage": 1,
+        "abstained": 0
+      },
+      "citation_guard_rejected": false
+    },
+    {
+      "id": "q9",
+      "question": "What is the P1 incident first response target?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 18.97,
+          "ranked_ids": [
+            "support-1",
+            "security-2",
+            "support-2"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 10.12,
+          "ranked_ids": [
+            "support-1",
+            "leave-2"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 20.56,
+          "ranked_ids": [
+            "support-1",
+            "leave-2",
+            "security-2"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.3333333333333333,
+            "hit": 1
+          },
+          "latency_ms": 91.48,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "support-1",
+            "security-2",
+            "leave-2"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.46
+      },
+      "generation_latency_ms": 12849.72,
+      "answer": "The P1 incident first response target is 15 minutes [Support.pdf, Page 1].",
+      "generation": {
+        "gold_fact_recall": 1,
+        "grounded_gold_fact_recall": 1,
+        "citation_valid": 1,
+        "citation_coverage": 1,
+        "abstained": 0
+      },
+      "citation_guard_rejected": false
+    },
+    {
+      "id": "q10",
+      "question": "Who authorizes international trips and how much is allowed per domestic hotel night?",
+      "retrieval": {
+        "semantic": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.6666666666666666,
+            "hit": 1
+          },
+          "latency_ms": 28.99,
+          "ranked_ids": [
+            "travel-2",
+            "travel-1",
+            "expenses-1"
+          ]
+        },
+        "lexical": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.6666666666666666,
+            "hit": 1
+          },
+          "latency_ms": 13.8,
+          "ranked_ids": [
+            "travel-2",
+            "travel-1",
+            "leave-1"
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.6666666666666666,
+            "hit": 1
+          },
+          "latency_ms": 27.78,
+          "ranked_ids": [
+            "travel-2",
+            "travel-1",
+            "leave-1"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": {
+            "recall": 1,
+            "mrr": 1,
+            "precision": 0.6666666666666666,
+            "hit": 1
+          },
+          "latency_ms": 154.36,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "travel-2",
+            "travel-1",
+            "expenses-1"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.48
+      },
+      "generation_latency_ms": 14323.47,
+      "answer": "Director approval is required for international trips [Travel.pdf, Page 1].\nHotel reimbursement is capped at $160 per night for domestic trips [Travel.pdf, Page 2].",
+      "generation": {
+        "gold_fact_recall": 1,
+        "grounded_gold_fact_recall": 1,
+        "citation_valid": 1,
+        "citation_coverage": 1,
+        "abstained": 0
+      },
+      "citation_guard_rejected": false
+    },
+    {
+      "id": "q11",
+      "question": "What is the maternity leave entitlement?",
+      "retrieval": {
+        "semantic": {
+          "metrics": null,
+          "latency_ms": 20.81,
+          "ranked_ids": [
+            "leave-1",
+            "leave-2",
+            "travel-2"
+          ]
+        },
+        "lexical": {
+          "metrics": null,
+          "latency_ms": 10,
+          "ranked_ids": [
+            "leave-2"
+          ]
+        },
+        "hybrid": {
+          "metrics": null,
+          "latency_ms": 23.09,
+          "ranked_ids": [
+            "leave-2",
+            "leave-1",
+            "travel-2"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": null,
+          "latency_ms": 91.66,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "travel-2",
+            "leave-2",
+            "leave-1"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.56
+      },
+      "generation_latency_ms": 11835.05,
+      "answer": "I could not find that information in the uploaded documents.",
+      "generation": {
+        "correct_abstention": 1,
+        "citation_valid": 1
+      },
+      "citation_guard_rejected": false
+    },
+    {
+      "id": "q12",
+      "question": "What is the office parking fee?",
+      "retrieval": {
+        "semantic": {
+          "metrics": null,
+          "latency_ms": 21.71,
+          "ranked_ids": [
+            "travel-2",
+            "expenses-1",
+            "leave-1"
+          ]
+        },
+        "lexical": {
+          "metrics": null,
+          "latency_ms": 9.78,
+          "ranked_ids": []
+        },
+        "hybrid": {
+          "metrics": null,
+          "latency_ms": 23.1,
+          "ranked_ids": [
+            "travel-2",
+            "expenses-1",
+            "leave-1"
+          ]
+        },
+        "hybrid_rerank": {
+          "metrics": null,
+          "latency_ms": 85.67,
+          "reranker_used": "cross-encoder",
+          "ranked_ids": [
+            "travel-2",
+            "expenses-1",
+            "leave-2"
+          ]
+        }
+      },
+      "warm_cache": {
+        "hit": true,
+        "latency_ms": 0.54
+      },
+      "generation_latency_ms": 11603.25,
+      "answer": "I could not find that information in the uploaded documents.",
+      "generation": {
+        "correct_abstention": 1,
+        "citation_valid": 1
+      },
+      "citation_guard_rejected": false
+    }
+  ],
+  "input_pipeline": "synthetic PDFs",
+  "corpus": {
+    "documents": 6,
+    "pages": 12,
+    "chunks": 12
+  },
+  "environment": {
+    "python": "3.12.16",
+    "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "github_sha": "6c0f1498adfcd9efac5665e4bcef1cee3d7ebbbe",
+    "package_versions": {
+      "sentence-transformers": "6.3.0",
+      "torch": "2.16.0+cpu",
+      "psycopg": "3.3.11",
+      "redis": "6.4.0",
+      "PyMuPDF": "2.3"
+    }
+  },
+  "pdf_ingestion_ms": 25.6,
+  "indexing_ms": 131.12,
+  "retrieval_summary": {
+    "semantic": {
+      "hit": 1,
+      "mrr": 1,
+      "precision": 0.3667,
+      "recall": 1
+    },
+    "lexical": {
+      "hit": 1,
+      "mrr": 1,
+      "precision": 0.3667,
+      "recall": 1
+    },
+    "hybrid": {
+      "hit": 1,
+      "mrr": 1,
+      "precision": 0.3667,
+      "recall": 1
+    },
+    "hybrid_rerank": {
+      "hit": 1,
+      "mrr": 1,
+      "precision": 0.3667,
+      "recall": 1
+    }
+  },
+  "latency_summary_ms": {
+    "semantic": 21.34,
+    "lexical": 10,
+    "hybrid": 23.57,
+    "hybrid_rerank": 91.57
+  },
+  "warm_cache_hits": 12,
+  "answer_summary": {
+    "abstained": 0,
+    "citation_coverage": 1,
+    "citation_valid": 1,
+    "correct_abstention": 1,
+    "gold_fact_recall": 1,
+    "grounded_gold_fact_recall": 1
+  },
+  "warm_cache_median_ms": 0.51,
+  "citation_guard_rejections": 0,
+  "generation_median_ms": 13178.47
+}
