@@ -1,0 +1,31 @@
+{
+  "description": "Entirely synthetic company policy corpus; no personal or private data.",
+  "chunks": [
+    {"chunk_id":"leave-1","document_name":"Leave.pdf","page_number":1,"text":"Full-time employees receive 18 paid vacation days per calendar year. Unused vacation is capped at 5 days of carryover."},
+    {"chunk_id":"leave-2","document_name":"Leave.pdf","page_number":2,"text":"Employees must submit vacation requests at least 10 business days before the first day of leave."},
+    {"chunk_id":"security-1","document_name":"Security.pdf","page_number":1,"text":"Authentication requires multi-factor authentication (MFA). Passwords must have at least 14 characters."},
+    {"chunk_id":"security-2","document_name":"Security.pdf","page_number":2,"text":"Report a suspected data breach to the security team within 2 hours of discovery."},
+    {"chunk_id":"expenses-1","document_name":"Expenses.pdf","page_number":1,"text":"The daily meal reimbursement limit is $65. Itemized receipts are required for expenses exceeding $25."},
+    {"chunk_id":"expenses-2","document_name":"Expenses.pdf","page_number":2,"text":"Submit expense claims within 30 calendar days of the purchase date."},
+    {"chunk_id":"retention-1","document_name":"Retention.pdf","page_number":1,"text":"Routine application logs are retained for 90 days. Audit logs are retained for 365 days."},
+    {"chunk_id":"retention-2","document_name":"Retention.pdf","page_number":2,"text":"The scheduled backup frequency is every 24 hours. Backups are encrypted at rest."},
+    {"chunk_id":"support-1","document_name":"Support.pdf","page_number":1,"text":"Priority one incidents have a first response target of 15 minutes. Priority two incidents have a target of 2 hours."},
+    {"chunk_id":"support-2","document_name":"Support.pdf","page_number":2,"text":"Technical support is available Monday through Friday from 8 AM to 6 PM."},
+    {"chunk_id":"travel-1","document_name":"Travel.pdf","page_number":1,"text":"Domestic travel requires manager approval. International travel requires director approval."},
+    {"chunk_id":"travel-2","document_name":"Travel.pdf","page_number":2,"text":"Hotel reimbursement is capped at $160 per night for domestic trips."}
+  ],
+  "questions": [
+    {"id":"q1","question":"How much annual vacation does a full-time employee earn?","relevant":["leave-1"],"facts":[{"aliases":["18 days","18 paid vacation days"],"evidence":{"leave-1":"18 paid vacation days"}}]},
+    {"id":"q2","question":"How far in advance must I request time off?","relevant":["leave-2"],"facts":[{"aliases":["10 business days"],"evidence":{"leave-2":"10 business days"}}]},
+    {"id":"q3","question":"What is the minimum password length?","relevant":["security-1"],"facts":[{"aliases":["14 characters"],"evidence":{"security-1":"14 characters"}}]},
+    {"id":"q4","question":"When must a suspected data breach be escalated?","relevant":["security-2"],"facts":[{"aliases":["2 hours","two hours"],"evidence":{"security-2":"within 2 hours"}}]},
+    {"id":"q5","question":"What is the daily meals spending cap and the threshold for itemized receipts?","relevant":["expenses-1"],"facts":[{"aliases":["$65","65 dollars"],"evidence":{"expenses-1":"$65"}},{"aliases":["$25","25 dollars"],"evidence":{"expenses-1":"$25"}}]},
+    {"id":"q6","question":"How long can employees wait before filing an expense claim?","relevant":["expenses-2"],"facts":[{"aliases":["30 calendar days","30 days"],"evidence":{"expenses-2":"30 calendar days"}}]},
+    {"id":"q7","question":"Compare routine application log retention against audit log retention.","relevant":["retention-1"],"facts":[{"aliases":["90 days"],"evidence":{"retention-1":"90 days"}},{"aliases":["365 days"],"evidence":{"retention-1":"365 days"}}]},
+    {"id":"q8","question":"How frequently are backups made?","relevant":["retention-2"],"facts":[{"aliases":["24 hours","daily","every day"],"evidence":{"retention-2":"every 24 hours"}}]},
+    {"id":"q9","question":"What is the P1 incident first response target?","relevant":["support-1"],"facts":[{"aliases":["15 minutes"],"evidence":{"support-1":"15 minutes"}}]},
+    {"id":"q10","question":"Who authorizes international trips and how much is allowed per domestic hotel night?","relevant":["travel-1","travel-2"],"facts":[{"aliases":["director"],"evidence":{"travel-1":"director approval"}},{"aliases":["$160","160 dollars"],"evidence":{"travel-2":"$160 per night"}}]},
+    {"id":"q11","question":"What is the maternity leave entitlement?","relevant":[],"facts":[]},
+    {"id":"q12","question":"What is the office parking fee?","relevant":[],"facts":[]}
+  ]
+}

@@ -1,6 +1,7 @@
 import hashlib
 import html
 import re
+import uuid
 from collections.abc import Generator
 from io import BytesIO
 from typing import Any
@@ -11,7 +12,11 @@ import fitz
 from services.pdf_processor import extract_pdf_pages
 from services.rag_engine import RAGEngine
 from services.text_splitter import TextChunk, create_document_chunks
-from services.vector_store import SearchResult, VectorStore
+from services.citations import citation_label
+from services.retrieval_types import SearchResult
+from services.vector_store import VectorStore
+from services.hybrid_store import PostgresHybridStore
+import config
 
 
 st.set_page_config(
@@ -105,22 +110,22 @@ CUSTOM_CSS = """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 
-@st.cache_resource
 def load_rag_engine() -> RAGEngine:
     return RAGEngine(
-        model_name="gemma3:4b",
-        reranker_model="cross-encoder/ms-marco-MiniLM-L-6-v2",
+        model_name=config.OLLAMA_MODEL,
+        host=config.OLLAMA_HOST,
+        reranker_model=config.RERANKER_MODEL,
     )
 
 
-@st.cache_resource(show_spinner=False)
 def build_document_index(
     file_data: tuple[tuple[str, bytes], ...],
+    namespace: str,
 ) -> tuple[
     list[Any],
     list[TextChunk],
     list[dict[str, Any]],
-    VectorStore | None,
+    VectorStore | PostgresHybridStore | None,
 ]:
     if not file_data:
         return [], [], [], None
@@ -156,7 +161,12 @@ def build_document_index(
     if not all_chunks:
         return all_pages, [], document_details, None
 
-    vector_store = VectorStore()
+    if config.BACKEND == "postgres":
+        vector_store = PostgresHybridStore(config.DATABASE_URL, namespace, config.REDIS_URL)
+    elif config.BACKEND == "faiss":
+        vector_store = VectorStore()
+    else:
+        raise ValueError("DOCUMIND_BACKEND must be faiss or postgres")
     vector_store.build(all_chunks)
 
     return all_pages, all_chunks, document_details, vector_store
@@ -165,6 +175,10 @@ def build_document_index(
 def initialize_session_state() -> None:
     defaults = {
         "messages": [],
+        "corpus_namespace": uuid.uuid4().hex,
+        "index_signature": None,
+        "document_index": None,
+        "rag_engine": None,
         "active_document_signature": "",
         "pending_question": None,
         "active_pdf_name": None,
@@ -508,10 +522,11 @@ with st.sidebar:
 
     st.divider()
     st.caption("Local AI model")
-    st.code("gemma3:4b", language=None)
+    st.code(config.OLLAMA_MODEL, language=None)
+    st.caption(f"Retrieval backend: {config.BACKEND}")
 
     st.caption(
-        "Documents and questions are processed locally through Ollama."
+        "Use local Ollama, PostgreSQL and Redis services for local processing."
     )
 
 
@@ -529,16 +544,23 @@ if not uploaded_files:
     <h3>Upload documents to begin</h3>
     <p>
         Add one or more text-based PDFs from the sidebar.
-        Your documents remain on your computer.
+        With local services, document processing stays on your machine.
     </p>
 </div>
 """,
         unsafe_allow_html=True,
     )
+    st.session_state.document_index = None
+    st.session_state.index_signature = None
+    clear_conversation()
     st.stop()
 
 
 try:
+    names = [f.name for f in uploaded_files]
+    if len(set(names)) != len(names) or any("[" in n or "]" in n or "\n" in n for n in names):
+        st.error("Use unique PDF filenames without brackets or line breaks for reliable citations.")
+        st.stop()
     current_signature = create_file_signature(uploaded_files)
 
     if (
@@ -576,12 +598,12 @@ try:
     with st.spinner(
         "Reading documents and building the search index..."
     ):
-        (
-            pages,
-            chunks,
-            document_details,
-            vector_store,
-        ) = build_document_index(file_data)
+        if st.session_state.index_signature != current_signature:
+            st.session_state.document_index = build_document_index(
+                file_data, st.session_state.corpus_namespace
+            )
+            st.session_state.index_signature = current_signature
+        pages, chunks, document_details, vector_store = st.session_state.document_index
 
     if not chunks or vector_store is None:
         st.warning(
@@ -590,7 +612,9 @@ try:
         )
         st.stop()
 
-    rag_engine = load_rag_engine()
+    if st.session_state.rag_engine is None:
+        st.session_state.rag_engine = load_rag_engine()
+    rag_engine = st.session_state.rag_engine
 
     with st.sidebar:
         st.success(f"{len(uploaded_files)} document(s) ready")
@@ -655,7 +679,7 @@ try:
     <h3>Ask your documents</h3>
     <p>
         Summarize, compare, extract facts, or ask follow-up questions.
-        Every answer is grounded in retrieved document evidence.
+        Answers include checked page references when evidence is available.
     </p>
 </div>
 """,
@@ -723,7 +747,7 @@ try:
                 ) as status:
                     initial_results = vector_store.search(
                         query=question,
-                        top_k=requested_top_k,
+                        top_k=min(len(chunks), max(24, requested_top_k)),
                     )
 
                     reranked_results = rag_engine.rerank_results(
@@ -732,8 +756,11 @@ try:
                         top_n=min(6, len(initial_results)),
                     )
 
+                    reranked_results = rag_engine.context_results(reranked_results)
+                    cache_hit = getattr(vector_store, "last_cache_hit", False)
+                    st.caption(f"Reranker: {rag_engine.last_reranker} · retrieval cache: {'hit' if cache_hit else 'miss / disabled'}")
                     status.update(
-                        label="Generating answer locally...",
+                        label="Generating and validating citations locally...",
                         state="running",
                     )
 
@@ -752,8 +779,12 @@ try:
                         state="complete",
                     )
 
+                audit = rag_engine.last_audit
+                if audit is not None and not audit.valid:
+                    st.warning("Answer withheld: citation validation failed.")
+                cited = set(audit.citations) if audit and audit.valid and not audit.abstained else set()
                 source_data = build_source_data(
-                    reranked_results
+                    [result for result in reranked_results if citation_label(result) in cited]
                 )
 
                 # Automatically open the strongest cited source and highlight

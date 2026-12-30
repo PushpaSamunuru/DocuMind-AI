@@ -1,6 +1,8 @@
-# Add these packages to your existing requirements.txt
+# DocuMind runtime dependencies
 streamlit>=1.40.0
 ollama>=0.4.0
 PyMuPDF>=1.24.0
 sentence-transformers>=3.0.0
 faiss-cpu>=1.8.0
+psycopg[binary]>=3.2,<4
+redis>=5,<7

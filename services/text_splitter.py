@@ -1,3 +1,4 @@
+import hashlib
 from dataclasses import dataclass
 
 from services.pdf_processor import DocumentPage
@@ -60,7 +61,7 @@ def create_document_chunks(
         page_chunks = split_text(page.text)
 
         for chunk_index, chunk_text in enumerate(page_chunks):
-            safe_name = page.document_name.replace(" ", "_")
+            safe_name = hashlib.sha256(page.document_name.encode()).hexdigest()
 
             document_chunks.append(
                 TextChunk(
