@@ -23,7 +23,7 @@ def main():
     parser.add_argument("--fixtures", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    files = sorted(args.fixtures.glob("*.pdf"))
+    expect.set_options(timeout=TIMEOUT)\n    files = sorted(args.fixtures.glob("*.pdf"))
     if len(files) != 6:
         raise ValueError("Expected exactly the six synthetic demo PDFs")
     args.output.mkdir(parents=True, exist_ok=True)
@@ -83,7 +83,7 @@ def main():
         try:
             caption("DocuMind AI | Advanced retrieval-augmented generation with local language models.")
             page.goto(args.url, wait_until="domcontentloaded", timeout=TIMEOUT)
-            expect(page.get_by_text("Upload documents to begin", exact=True)).to_be_visible()
+            expect(page.get_by_role("heading", name="Upload documents to begin", exact=True)).to_be_visible(timeout=TIMEOUT)
             expect(page.get_by_text("Retrieval backend: postgres", exact=True)).to_be_visible()
             capture("01-home")
             hold(6500)
