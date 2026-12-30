@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import hashlib
 import html
 import re
@@ -14,9 +16,9 @@ from services.rag_engine import RAGEngine
 from services.text_splitter import TextChunk, create_document_chunks
 from services.citations import citation_label
 from services.retrieval_types import SearchResult
-from services.vector_store import VectorStore
 from services.hybrid_store import PostgresHybridStore
 import config
+from services.hosted_demo import HostedDemoStore, HostedEvidenceEngine, sample_uploads, validate_hosted_uploads
 
 
 st.set_page_config(
@@ -110,7 +112,9 @@ CUSTOM_CSS = """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 
-def load_rag_engine() -> RAGEngine:
+def load_rag_engine() -> RAGEngine | HostedEvidenceEngine:
+    if config.BACKEND == "hosted_demo":
+        return HostedEvidenceEngine()
     return RAGEngine(
         model_name=config.OLLAMA_MODEL,
         host=config.OLLAMA_HOST,
@@ -125,10 +129,13 @@ def build_document_index(
     list[Any],
     list[TextChunk],
     list[dict[str, Any]],
-    VectorStore | PostgresHybridStore | None,
+    Any,
 ]:
     if not file_data:
         return [], [], [], None
+
+    if config.BACKEND == "hosted_demo":
+        validate_hosted_uploads(file_data)
 
     all_pages: list[Any] = []
     all_chunks: list[TextChunk] = []
@@ -164,9 +171,12 @@ def build_document_index(
     if config.BACKEND == "postgres":
         vector_store = PostgresHybridStore(config.DATABASE_URL, namespace, config.REDIS_URL)
     elif config.BACKEND == "faiss":
+        from services.vector_store import VectorStore
         vector_store = VectorStore()
+    elif config.BACKEND == "hosted_demo":
+        vector_store = HostedDemoStore()
     else:
-        raise ValueError("DOCUMIND_BACKEND must be faiss or postgres")
+        raise ValueError("DOCUMIND_BACKEND must be faiss, postgres, or hosted_demo")
     vector_store.build(all_chunks)
 
     return all_pages, all_chunks, document_details, vector_store
@@ -175,6 +185,7 @@ def build_document_index(
 def initialize_session_state() -> None:
     defaults = {
         "messages": [],
+        "hosted_samples": None,
         "corpus_namespace": uuid.uuid4().hex,
         "index_signature": None,
         "document_index": None,
@@ -499,6 +510,15 @@ with st.sidebar:
     )
 
     uploaded_files = uploaded_files or []
+    if config.BACKEND == "hosted_demo":
+        if st.button("Load 6 sample PDFs", use_container_width=True):
+            st.session_state.hosted_samples = sample_uploads()
+        if st.session_state.hosted_samples is not None:
+            if st.button("Remove sample PDFs", use_container_width=True):
+                st.session_state.hosted_samples = None
+                st.rerun()
+            if not uploaded_files:
+                uploaded_files = st.session_state.hosted_samples
 
     st.divider()
 
@@ -521,25 +541,33 @@ with st.sidebar:
             st.rerun()
 
     st.divider()
-    st.caption("Local AI model")
-    st.code(config.OLLAMA_MODEL, language=None)
-    st.caption(f"Retrieval backend: {config.BACKEND}")
-
-    st.caption(
-        "Use local Ollama, PostgreSQL and Redis services for local processing."
-    )
+    if config.BACKEND == "hosted_demo":
+        st.caption("Hosted evidence mode")
+        st.code("BM25 + TF-IDF fusion", language=None)
+        st.caption("In-memory session cache · extractive evidence · no LLM")
+    else:
+        st.caption("Local AI model")
+        st.code(config.OLLAMA_MODEL, language=None)
+        st.caption(f"Retrieval backend: {config.BACKEND}")
+        st.caption("Use local Ollama, PostgreSQL and Redis services for local processing.")
 
 
 st.title("📄 DocuMind AI")
 
-st.caption(
-    "A privacy-first document intelligence platform for text-based PDFs."
-)
+if config.BACKEND == "hosted_demo":
+    st.caption("Live portfolio demo · searchable text-based PDFs and source citations")
+    st.info("Free hosted evidence mode: real PDF retrieval, page references and excerpts. The full MiniLM/pgvector/Redis/Gemma 3 RAG stack runs locally; this online demo does not run those models or services. Use the sample PDFs or non-sensitive documents only.")
+else:
+    st.caption("A privacy-first document intelligence platform for text-based PDFs.")
 
 
 if not uploaded_files:
-    st.markdown(
-        """
+    if config.BACKEND == "hosted_demo":
+        st.subheader("Upload documents to begin")
+        st.write("Load the six sample PDFs in the sidebar, or upload your own non-sensitive text-based PDFs.")
+    else:
+        st.markdown(
+            """
 <div class="hero-card">
     <h3>Upload documents to begin</h3>
     <p>
@@ -548,8 +576,8 @@ if not uploaded_files:
     </p>
 </div>
 """,
-        unsafe_allow_html=True,
-    )
+            unsafe_allow_html=True,
+        )
     st.session_state.document_index = None
     st.session_state.index_signature = None
     clear_conversation()
@@ -700,6 +728,13 @@ try:
                 "What information appears in more than one document?",
             ]
 
+            if config.BACKEND == "hosted_demo" and st.session_state.hosted_samples is not None:
+                suggested_questions = [
+                    "Who authorizes international trips and how much is allowed per domestic hotel night?",
+                    "What is the minimum password length?",
+                    "How long are routine application logs retained?",
+                    "What is the office parking fee?",
+                ]
             suggestion_columns = st.columns(2)
 
             for index, suggestion in enumerate(suggested_questions):
@@ -760,7 +795,7 @@ try:
                     cache_hit = getattr(vector_store, "last_cache_hit", False)
                     st.caption(f"Reranker: {rag_engine.last_reranker} · retrieval cache: {'hit' if cache_hit else 'miss / disabled'}")
                     status.update(
-                        label="Generating and validating citations locally...",
+                        label=("Selecting and validating source excerpts..." if config.BACKEND == "hosted_demo" else "Generating and validating citations locally..."),
                         state="running",
                     )
 
@@ -777,6 +812,7 @@ try:
                     status.update(
                         label="Answer complete",
                         state="complete",
+                        expanded=True,
                     )
 
                 audit = rag_engine.last_audit
@@ -829,5 +865,8 @@ try:
         )
 
 except Exception as error:
-    st.error("DocuMind encountered an error.")
-    st.exception(error)
+    if config.BACKEND == "hosted_demo":
+        st.error(str(error) if isinstance(error, ValueError) else "Unable to process these documents. Try a smaller, unlocked, text-based PDF.")
+    else:
+        st.error("DocuMind encountered an error.")
+        st.exception(error)
