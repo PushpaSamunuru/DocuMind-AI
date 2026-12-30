@@ -82,6 +82,14 @@ python -m evaluation.run --k 3 --output retrieval-report.json
 python -m evaluation.run --k 3 --generate --output answer-report.json
 ```
 
+For a complete synthetic PDF-to-answer evaluation, use:
+
+```bash
+python -m evaluation.run --pdf-pipeline --fixture-dir sample-pdfs --require-cross-encoder --generate --k 3 --output answer-report.json
+```
+
+This creates six two-page example documents, verifies their PyMuPDF extraction and chunking against gold annotations, indexes the extracted chunks, uses the real embedding/reranking models, and runs Ollama. The separate **Real-model RAG benchmark** GitHub Actions workflow (branch push or manual dispatch) publishes JSON reports, the demo PDFs, runtime metadata and the Ollama model digest as an artifact. It refuses to report lexical fallback as cross-encoder results. The workflow verifies that the initial Streamlit app renders and its server is healthy; it does not automate browser file upload or clicks.
+
 The evaluator compares semantic-only, lexical-only, hybrid RRF and hybrid + reranking. It records which reranker actually ran, per-query retrieval metrics, median latency, and warm-cache results. The optional generation run measures answerability, citation identity, and whether expected fact phrases occur in a sentence citing the annotated evidence. It also records citation guard rejection.
 
 The small synthetic dataset demonstrates evaluation mechanics, **not production quality or a measured improvement claim**. Gold-fact matching is a conservative reference-based proxy, not a general semantic-entailment judge: paraphrases can be missed, wrong relationships or extra claims can pass, and human review is still necessary. Latency varies with model warmup, host and corpus size. The test doubles do not measure real model quality.

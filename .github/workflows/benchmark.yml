@@ -1,0 +1,115 @@
+name: Real-model RAG benchmark
+on:
+  push:
+    branches: [feature/benchmark-validation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: documind
+          POSTGRES_USER: documind
+          POSTGRES_PASSWORD: benchmark-only
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U documind -d documind"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      DOCUMIND_BACKEND: postgres
+      DATABASE_URL: postgresql://documind:benchmark-only@localhost:5432/documind
+      REDIS_URL: redis://localhost:6379/0
+      TEST_DATABASE_URL: postgresql://documind:benchmark-only@localhost:5432/documind
+      TEST_REDIS_URL: redis://localhost:6379/0
+      OLLAMA_HOST: http://localhost:11434
+      OLLAMA_MODEL: gemma3:4b
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU inference and runtime dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Initialize database and verify synthetic PDF round trip
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import psycopg
+          with psycopg.connect(os.environ["DATABASE_URL"]) as connection:
+              connection.execute(Path("db/schema.sql").read_text())
+          PY
+          python -m unittest discover -s tests -v
+      - name: Benchmark genuine MiniLM embeddings and cross-encoder
+        run: |
+          mkdir -p benchmark-output
+          python -u -m evaluation.run --pdf-pipeline --fixture-dir benchmark-output/sample-pdfs --require-cross-encoder --k 3 --output benchmark-output/retrieval-report.json
+      - name: Verify Streamlit initial application and server startup
+        run: |
+          python - <<'PY'
+          from streamlit.testing.v1 import AppTest
+          app = AppTest.from_file("app.py", default_timeout=120).run()
+          assert not app.exception, list(app.exception)
+          assert app.title, "Application title was not rendered"
+          print("Initial Streamlit application rendered.")
+          PY
+          streamlit run app.py --server.headless true --server.port 8501 > benchmark-output/streamlit.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://localhost:8501/_stcore/health; then exit 0; fi
+            sleep 2
+          done
+          cat benchmark-output/streamlit.log
+          exit 1
+      - name: Run real Ollama Gemma 3 4B service
+        run: |
+          docker run -d --name documind-ollama -p 127.0.0.1:11434:11434 ollama/ollama:latest
+          for i in $(seq 1 60); do
+            if curl --fail --silent http://localhost:11434/api/version; then break; fi
+            sleep 2
+          done
+          docker exec documind-ollama ollama pull "$OLLAMA_MODEL"
+          curl --fail --silent http://localhost:11434/api/version > benchmark-output/ollama-version.json
+          curl --fail --silent http://localhost:11434/api/tags > benchmark-output/ollama-models.json
+      - name: Benchmark actual cited-answer generation and abstention
+        run: |
+          python -u -m evaluation.run --pdf-pipeline --require-cross-encoder --generate --k 3 --output benchmark-output/answer-report.json
+      - name: Print measured benchmark summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in Path("benchmark-output").glob("*-report.json"):
+              report = json.loads(path.read_text())
+              del report["rows"]
+              print(path.name, json.dumps(report, indent=2))
+          PY
+      - name: Upload reports and demonstration PDFs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: documind-real-model-benchmark
+          path: benchmark-output/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Stop Ollama
+        if: always()
+        run: docker rm -f documind-ollama || true
